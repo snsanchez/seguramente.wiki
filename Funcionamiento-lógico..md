@@ -1,3 +1,6 @@
+> Este es un simple diagrama de flujo que se hizo en la fase de planeación del proyecto y que permite dar una visión general del funcionamiento de seguramente en su conjunto.
+
+![Diagrama de flujo](https://github.com/snsanchez/seguramente/blob/main/media/diagrama-de-flujo.png)
 
 ## Proceso lógico general de la aplicación. 
  **1. Registro y Almacenamiento de Contraseñas**

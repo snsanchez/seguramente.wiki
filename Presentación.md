@@ -3,7 +3,7 @@
 ### Integrantes.
 |Nombre           |Tarea                                             |
 |-----------------|--------------------------------------------------|
-|Santiago Sánchez |Programación Backend - Integración con Wordpress. |
+|Santiago Sánchez |Desarrollo Backend - Integración con Wordpress. |
 |Mateo Romitelli  |Diseño frontend en Wordpress.                     |
 |Jeremías Salazar |Administración de redes y difusión.               |
 

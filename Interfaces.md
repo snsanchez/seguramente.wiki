@@ -1,6 +1,10 @@
 ##  Home / Dashboard
+Aqui el usuario podra acceder de forma simple a las funcionalidades de Seguramente.
 
-Mediante el endpoint /login se crea el token JWT en la cookie "token". Cuando entro al dashboard ejecuto una funcion de javascript que verifica que exista un token y devuelve el user_id para comprobar que es un usuario logueado. De esta manera evito poder ingresar por la url sin estar logueado.
+![Dashboard de Seguramente](https://github.com/snsanchez/seguramente/blob/main/media/dashboard.png)
+
+
+Mediante el endpoint **/login** se crea el token JWT en la cookie "token". Cuando entro al dashboard ejecuto una funcion de javascript que verifica que exista un token y devuelve el user_id para comprobar que es un usuario logueado. De esta manera evito poder ingresar por la url sin estar logueado.
 
 Esto lo agrego mediante un bloque de HTML personalizado en Wordpress, dentro de una etiqueta script claro.
 

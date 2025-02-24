@@ -3,11 +3,11 @@
 ![Diagrama de flujo](https://github.com/snsanchez/seguramente/blob/main/media/diagrama-de-flujo.png)
 
 ## Proceso lógico general de la aplicación. 
-### **1. Registro y Almacenamiento de Contraseñas**
+### **Registro y Almacenamiento de Contraseñas**
 
 Proceso:
 
-1 . Registro de Usuario:
+#### **Registro de Usuario**
 
    - Un nuevo usuario se registra ingresando un nombre de usuario y una contraseña.
 
@@ -15,7 +15,7 @@ Proceso:
 
   
 
-### **2 . El usuario registra su primera contraseña:**
+#### **Registro de una contraseña (entrada)**
 
    - Después de iniciar sesión, el usuario puede registrar/agregar una nueva entrada de contraseña.
 
@@ -31,21 +31,11 @@ Proceso:
 
    - La contraseña se cifra antes de guardarse en la base de datos lo que otorga una capa más de seguridad en caso de que la misma sea intervenida.
 
-  
-
-Asociamos la contraseña registrada al usuario:
-
  - Cada entrada de contraseña se asocia con el usuario que la creó. Esto se hace utilizando una clave foránea (foreign key) que vincula las entradas de contraseña con el id del usuario en la tabla `users` en la base de datos. Esto será necesario para cuando el usuario quiera acceder a sus contraseñas registradas.
 
   
 
-### **3. Acceder a "mis contraseñas"**
-
-  
-
-Proceso:
-
-1 . Acceso a Contraseñas:
+#### **Acceso a "Mis Contraseñas"**
 
    - Cuando el usuario accede a la sección "Mis Contraseñas", se realiza una petición al backend (la API) para que devuelva las contraseñas cifradas asociadas con el usuario.
 
@@ -60,17 +50,17 @@ Seguridad:
  - Las contraseñas siempre deben almacenarse cifradas y solo descifrarse cuando se muestran al usuario. Esto ayuda a proteger los datos en caso de que la base de datos sea comprometida.
 
 
-### **4. Conexión de Frontend y Backend**
+### **Conexión de Frontend y Backend**
 
 Interacción:
 
-1 . Login:
+#### **Login**.
 
    - Al iniciar sesión, el backend autentica al usuario y genera un token JWT que se almacena en el navegador del usuario.
 
   
 
-2 . Solicitudes de Contraseñas:
+#### Solicitudes de Contraseñas.
 
    - El frontend realiza solicitudes al backend para obtener contraseñas usando el token JWT para autenticar las solicitudes.
 
@@ -102,7 +92,7 @@ Interacción:
 
   
 
-Ejemplo de Flujo:
+#### Ejemplo de Flujo.
 
   
 

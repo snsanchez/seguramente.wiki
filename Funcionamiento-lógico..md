@@ -3,7 +3,7 @@
 ![Diagrama de flujo](https://github.com/snsanchez/seguramente/blob/main/media/diagrama-de-flujo.png)
 
 ## Proceso lógico general de la aplicación. 
- **1. Registro y Almacenamiento de Contraseñas**
+### **1. Registro y Almacenamiento de Contraseñas**
 
 Proceso:
 
@@ -15,7 +15,7 @@ Proceso:
 
   
 
-**2 . El usuario registra su primera contraseña:**
+### **2 . El usuario registra su primera contraseña:**
 
    - Después de iniciar sesión, el usuario puede registrar/agregar una nueva entrada de contraseña.
 
@@ -39,7 +39,7 @@ Asociamos la contraseña registrada al usuario:
 
   
 
- **3. Acceder a "mis contraseñas"**
+### **3. Acceder a "mis contraseñas"**
 
   
 
@@ -60,7 +60,7 @@ Seguridad:
  - Las contraseñas siempre deben almacenarse cifradas y solo descifrarse cuando se muestran al usuario. Esto ayuda a proteger los datos en caso de que la base de datos sea comprometida.
 
 
- **5. Conexión de Frontend y Backend**
+### **4. Conexión de Frontend y Backend**
 
 Interacción:
 

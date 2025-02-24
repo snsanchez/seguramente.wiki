@@ -21,21 +21,21 @@ Proceso:
 
    - La información para cada entrada incluye:
 
-     - Título de la cuenta
+     - Título de la entrada
 
      - Nombre de usuario
 
-     -  Email
+     -  E-mail / correo electrónico
 
      - Contraseña
 
-   - La contraseña se cifra antes de guardarse en la base de datos.
+   - La contraseña se cifra antes de guardarse en la base de datos lo que otorga una capa más de seguridad en caso de que la misma sea intervenida.
 
   
 
 Asociamos la contraseña registrada al usuario:
 
- - Cada entrada de contraseña se asocia con el usuario que la creó. Esto se hace utilizando una clave foránea (foreign key) que vincula las entradas de contraseña con el id del usuario en la tabla de usuarios en la base de datos. Esto va a util para cuando el usuario quiera acceder a sus contraseñas registradas.
+ - Cada entrada de contraseña se asocia con el usuario que la creó. Esto se hace utilizando una clave foránea (foreign key) que vincula las entradas de contraseña con el id del usuario en la tabla `users` en la base de datos. Esto será necesario para cuando el usuario quiera acceder a sus contraseñas registradas.
 
   
 
@@ -47,7 +47,7 @@ Proceso:
 
 1 . Acceso a Contraseñas:
 
-   - Cuando el usuario accede a la sección de "Mis Contraseñas", una solicitud se realiza al backend para recuperar las contraseñas cifradas asociadas con el usuario.
+   - Cuando el usuario accede a la sección "Mis Contraseñas", se realiza una petición al backend (la API) para que devuelva las contraseñas cifradas asociadas con el usuario.
 
    - El backend descifra las contraseñas utilizando el key y el iv asociado al usuario.
 
@@ -59,55 +59,6 @@ Seguridad:
 
  - Las contraseñas siempre deben almacenarse cifradas y solo descifrarse cuando se muestran al usuario. Esto ayuda a proteger los datos en caso de que la base de datos sea comprometida.
 
-  
-
- **4. Estructura de la Base de Datos**
-
-  
-
-Modelo Relacional:
-
-  
-
-1 . Tabla de Usuarios:
-
-   -  `users `: Contiene información sobre los usuarios registrados.
-
-  
-
-   Campos:
-
-   -  `id `: Identificador único para cada usuario.
-
-   -  `username `: Nombre de usuario único.
-
-   -  `hashed _password `: Contraseña del usuario cifrada y hasheada
-
-   -   `key `
-
-   -   `iv `: Iniciatization Vector.
-
-  
-
-2 . Tabla de Contraseñas:
-
-   -  `passwords `: Contiene las contraseñas almacenadas por los usuarios.
-
-  
-
-   Campos:
-
-   - `id`: Identificador único para cada entrada de contraseña.
-
-   - `title`: Título o nombre descriptivo de la cuenta.
-
-   - `username`: Nombre de usuario asociado con la cuenta.
-
-   - `password`: Contraseña cifrada.
-
-   - `user_id`: Clave foránea que referencia el `id` del usuario en la tabla `users`.
-
-  
 
  **5. Conexión de Frontend y Backend**
 
@@ -157,13 +108,13 @@ Ejemplo de Flujo:
 
 1 . Registro:
 
-   - Usuario se registra -> Hashear contraseña -> Guardar usuario en  `users `.
+   - Usuario se registra -> Hashear contraseña -> Guardar credenciales de usuario en  `users `.
 
   
 
 2 . Agregar Contraseña:
 
-   - Usuario inicia sesión -> Cifra contraseña -> Guarda en  `passwords ` relacionándolo a un  `user _id `.
+   - Usuario inicia sesión -> Cifra contraseña -> Se guarda en  `passwords ` relacionándolo a su  `user _id `.
 
   
 
@@ -252,8 +203,23 @@ def get_db():
 
 `Tabla users`:
 Es importante primero crear la tabla users ya que en la siguiente tabla se define la foreign key hacia el id del usuario para relacionar las contraseñas a un usuario.
-Por otro lado, hashed_password esta en TEXT ya que la funcion encrypt_password devuelve la cadena en base64 (str). Entiendo que no es el metodo más seguro, y que otro campos como el username y el email también podrian encriptarse pero no lo hice para facilitar la comprension y el flujo de datos durante el desarrollo.
+Por otro lado, hashed_password esta en TEXT ya que la funcion encrypt_password devuelve la cadena en base64 (str). 
+>  **Importante**: Entiendo que no es el metodo más seguro, y que otro campos como el username y el email también deberían encriptarse pero no lo hice para facilitar la comprensión del flujo de datos para alguien que recién está iniciándose en las APIs y Bases de datos como yo cuando comencé este proyecto.
+
 Además, es importante que iv, secret_key sean BYTEA y en models se definan como LargeBinary ya que son binarios, no pueden armacenarse en un campo varchar o text.
+
+
+Campos:
+
+- `id `: Identificador único para cada usuario.
+
+- `username `: Nombre de usuario único.
+
+- `hashed _password `: Contraseña del usuario cifrada y hasheada
+
+- `key `
+
+- `iv `: Iniciatization Vector.
 
 ```sql
 CREATE TABLE users (
@@ -275,6 +241,17 @@ iv BYTEA NOT NULL
 
 `Tabla passwords`:
 Acá lo importante es establecer correctamente la referencia del user_id hacia la primaryKey 'id' de la tabla 'users'.
+Campos:
+
+- `id`: Identificador único para cada entrada de contraseña.
+
+- `title`: Título o nombre descriptivo de la cuenta.
+
+- `username`: Nombre de usuario asociado con la cuenta.
+
+- `password`: Contraseña cifrada.
+
+- `user_id`: Clave foránea que referencia el `id` del usuario en la tabla `users`.
 
 ```sql
 CREATE TABLE passwords (
@@ -292,7 +269,8 @@ password BYTEA NOT NULL
 );
 ```
 
-`Models.py`
+`Models.py`:
+
 En este archivo definimos las clases que representan las tablas en la base de datos. Estas clases son modelos ORM (Object-Relational Mapping) que SQLAlchemy utiliza para interactuar con la base de datos.
 Propósito:
 

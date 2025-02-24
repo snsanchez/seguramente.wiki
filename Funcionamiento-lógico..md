@@ -248,8 +248,9 @@ def get_db():
 ```
 
 ### Estructura de la base de datos.
+![Estructura BD](https://github.com/snsanchez/seguramente/blob/main/media/postgres%20-%20public%20-%20passwords.png)
 
-Tabla users:
+`Tabla users`:
 Es importante primero crear la tabla users ya que en la siguiente tabla se define la foreign key hacia el id del usuario para relacionar las contraseñas a un usuario.
 Por otro lado, hashed_password esta en TEXT ya que la funcion encrypt_password devuelve la cadena en base64 (str). Entiendo que no es el metodo más seguro, y que otro campos como el username y el email también podrian encriptarse pero no lo hice para facilitar la comprension y el flujo de datos durante el desarrollo.
 Además, es importante que iv, secret_key sean BYTEA y en models se definan como LargeBinary ya que son binarios, no pueden armacenarse en un campo varchar o text.
@@ -272,8 +273,8 @@ iv BYTEA NOT NULL
 );
 ```
 
-Tabla passwords:
-Aqui lo importante es establecer correctamente la referencia del user_id hacia la primaryKey 'id' de la tabla 'users'.
+`Tabla passwords`:
+Acá lo importante es establecer correctamente la referencia del user_id hacia la primaryKey 'id' de la tabla 'users'.
 
 ```sql
 CREATE TABLE passwords (
@@ -291,7 +292,7 @@ password BYTEA NOT NULL
 );
 ```
 
-Models.py
+`Models.py`
 En este archivo definimos las clases que representan las tablas en la base de datos. Estas clases son modelos ORM (Object-Relational Mapping) que SQLAlchemy utiliza para interactuar con la base de datos.
 Propósito:
 
